@@ -19,11 +19,23 @@ export default function Footer() {
     }, []);
 
     return <footer className="mt-auto border-t border-line">
-        {pathname !== "/hire" && <div className={`${frame} flex flex-wrap items-center justify-between gap-6 py-9`}><div><Eyebrow number="03">Get in touch</Eyebrow><h2 className="mt-2 font-display text-[clamp(2rem,4.3vw,4rem)] leading-none font-bold tracking-[-0.07em]">Have a project in mind<span className="text-signal">?</span></h2></div><Link href="/hire" className={primary}>Let’s talk <Icon name="out" size={17} /></Link></div>}
+        {pathname !== "/hire" && <div className={`${frame} flex flex-wrap items-center justify-between gap-6 py-9`}>
+            <div>
+                <Eyebrow number="03">Get in touch</Eyebrow>
+                <h2 className="mt-2 font-display text-[clamp(2rem,4.3vw,4rem)] leading-none font-bold tracking-[-0.07em]">
+                    Have a project in mind<span className="text-signal">?</span>
+                </h2>
+            </div>
+            <Link href="/hire" className={primary}>
+                <span>Let&apos;s talk <Icon name="out" size={17} /></span>
+            </Link>
+        </div>}
         <div className="border-t border-line">
             <div className={`${frame} flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3`}>
                 <Logo />
-                <span className="font-mono text-sm text-muted">© {currentDt} {process.env.NEXT_PUBLIC_SITE_NAME || "Alex Morgan"}</span>
+                <span className="font-mono text-sm text-muted">
+                    © {currentDt} {process.env.NEXT_PUBLIC_SITE_NAME || "Mriganka Sekhar Halder"}
+                </span>
                 <div className="flex flex-wrap gap-x-5">
                     <a href="#top" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-ink">
                         Back to top <span className="rotate-180"><Icon name="down" size={15} /></span>

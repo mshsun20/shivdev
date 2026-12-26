@@ -3,12 +3,20 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext(null);
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("theme");
     const saved = window.localStorage.getItem("portfolio-theme");
-    if (requested === "light" || requested === "dark") setTheme(requested);
-    else if (saved === "light" || saved === "dark") setTheme(saved);
+    if (requested === "light" || requested === "dark") {
+      setTimeout(() => {
+        setTheme(requested);
+      }, 0);
+    }
+    else if (saved === "light" || saved === "dark") {
+      setTimeout(() => {
+        setTheme(saved);
+      }, 0);
+    }
   }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

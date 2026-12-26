@@ -8,7 +8,7 @@ export default function Nav({ mobile = false, onNavigate = () => {} }) {
     {links.map(({ title, href }) => {
       const active = href === "/" ? pathname === "/" : pathname === href || (href === "/work" && pathname.startsWith("/work/"));
       return <Link key={href} href={href} onClick={onNavigate} aria-current={active ? "page" : undefined}
-        className={`inline-flex min-h-11 items-center rounded-[4px] px-4 text-sm font-medium ${active ? "bg-panel text-ink" : "text-muted hover:text-ink"} ${mobile ? "w-full" : ""}`}>{title}</Link>;
+        className={`inline-flex min-h-11 items-center rounded-sm px-4 text-sm font-medium ${active ? "bg-panel text-ink" : "text-muted hover:text-ink"} ${mobile ? "w-full" : ""}`}>{title}</Link>;
     })}
   </nav>;
 }
