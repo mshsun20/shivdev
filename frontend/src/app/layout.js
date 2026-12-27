@@ -2,8 +2,10 @@ import "./globals.css";
 import dynamic from "next/dynamic";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
-const Header = dynamic(() => import("@/components/Header"));
-const Footer = dynamic(() => import("@/components/Footer"));
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+// const Header = dynamic(() => import("@/components/Header"));
+// const Footer = dynamic(() => import("@/components/Footer"));
 import ThemeShell from "@/components/ThemeShell";
 
 const geistSans = Geist({

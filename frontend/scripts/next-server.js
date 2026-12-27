@@ -12,7 +12,7 @@ const PORT = process.env.PORT || "3000";
 const port = Number(PORT);
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    console.error("Invalid PORT value in .env.local");
+    console.error("Invalid PORT value in .env file. Must be an integer between 1 and 65535.");
     process.exit(1);
 }
 
