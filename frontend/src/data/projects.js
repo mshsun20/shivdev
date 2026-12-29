@@ -24,11 +24,13 @@ export const projects = [
     approach: "I separated ingestion from delivery with a queue, added clear retry rules, and designed an event timeline that makes it easier to see what happened during each delivery attempt."
   }
 ];
+
 export const skills = [
   { title: "Frontend", number: "01", description: "Accessible interfaces that stay fast and clear across screen sizes.", tags: ["React", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS"] },
   { title: "Backend", number: "02", description: "APIs and data models that are easy to understand and maintain.", tags: ["Node.js", "Express.js", "REST APIs", "MongoDB", "PostgreSQL"] },
   { title: "Delivery", number: "03", description: "Repeatable builds and practical tooling for dependable releases.", tags: ["VPS Server", "AWS", "Docker", "Git", "CI/CD"] }
 ];
+
 export const services = [
   ["Website development", "Static or dynamic websites built with a modern framework and deployed to a CDN."],
   ["Software development", "Custom software solutions built with a focus on maintainability, performance, and security."],
@@ -36,4 +38,14 @@ export const services = [
   ["Frontend development", "Responsive, accessible interfaces built from a design or improved in place."],
   ["UI/UX design", "Designing interfaces and interactions that are clear, usable, and delightful."],
 ];
-export const budgets = ["Not sure yet", "Under $5,000", "$5,000-$20,000", "$20,000-$40,000", "$40,000-$60,000", "$60,000-$80,000", "$80,000-$100,000", "$100,000+"];
+
+export const budgets = [
+  "Not sure yet",
+  "Under $5,000",
+  "$5,000-$20,000",
+  "$20,000-$40,000",
+  "$40,000-$60,000",
+  "$60,000-$80,000",
+  "$80,000-$100,000",
+  "$100,000+"
+];
