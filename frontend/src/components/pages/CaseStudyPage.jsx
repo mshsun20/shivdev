@@ -1,14 +1,19 @@
+"use client";
+import React from "react";
 import Link from "next/link";
 import PageIntro from "../PageIntro";
 import Eyebrow from "../Eyebrow";
 import ProjectArt from "../ProjectArt";
 import Icon from "../Icon";
 import { projects } from "@/data/projects";
+
 const frame = "mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16";
 const secondary = "inline-flex min-h-12 items-center justify-center gap-3 rounded-[5px] border border-line px-5 text-sm font-semibold text-ink hover:bg-panel";
-export default function CaseStudyPage({ project }) {
+
+const CaseStudyPage = ({ project }) => {
   const index = projects.findIndex(item => item.id === project.id);
   const next = projects[(index + 1) % projects.length];
+
   return <section className={`${frame} py-10 lg:py-15`}>
     <Link href="/work" className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-signal hover:underline"><Icon name="left" size={16}/> All projects</Link>
     <PageIntro number={`0${index+1}`} label={project.type} title={project.name}>{project.description}</PageIntro>
@@ -18,3 +23,5 @@ export default function CaseStudyPage({ project }) {
     <Link href={`/work/${next.id}`} className={`${secondary} mt-8`}>Next project <Icon name="right" size={16}/></Link>
   </section>;
 }
+
+export default React.memo(CaseStudyPage);

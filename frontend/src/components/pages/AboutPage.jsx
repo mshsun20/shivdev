@@ -1,10 +1,14 @@
+"use client";
+import React from "react";
 import Link from "next/link";
 import PageIntro from "../PageIntro";
 import Eyebrow from "../Eyebrow";
 import Sculpture from "../Sculpture";
 import { skills } from "@/data/projects";
+
 const secondary = "inline-flex min-h-12 items-center justify-center gap-3 rounded-[5px] border border-line px-5 text-sm font-semibold text-ink";
-export default function AboutPage() {
+
+const AboutPage = () => {
   return <section className="mx-auto w-full max-w-360 px-5 py-12 sm:px-10 lg:px-16 lg:py-18">
     <PageIntro number="02" label="About" title="Behind the code">I&apos;m Mriganka Sekhar Halder, a full stack developer who cares as much about how a product feels as how it works.</PageIntro>
     <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
@@ -32,3 +36,5 @@ export default function AboutPage() {
     </div>
   </section>;
 }
+
+export default React.memo(AboutPage);

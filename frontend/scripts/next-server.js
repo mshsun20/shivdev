@@ -5,8 +5,22 @@ const dotenv = require("dotenv");
 // Load environment variables before starting Next.js
 dotenv.config({ path: ".env" });
 
+const appenv = process.env.NEXT_PUBLIC_ENV || "development"; 
+
 // Read custom port
-const PORT = process.env.PORT || "3000";
+let PORT = "3000";
+switch (appenv) {
+    case "production":
+        PORT = process.env.PORT_PRD || "3001";
+        break;
+    case "quality":
+        PORT = process.env.PORT_QAS || "3002";
+        break;
+    case "development":
+    default:
+        PORT = process.env.PORT_DEV || "3003";
+        break;
+}
 
 // Validate port
 const port = Number(PORT);

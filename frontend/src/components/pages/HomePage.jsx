@@ -1,3 +1,5 @@
+"use client";
+import React from "react";
 import Link from "next/link";
 import Availability from "../Availability";
 import Sculpture from "../Sculpture";
@@ -5,10 +7,12 @@ import Eyebrow from "../Eyebrow";
 import ProjectGrid from "../ProjectGrid";
 import Icon from "../Icon";
 import { projects } from "@/data/projects";
+
 const frame = "mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16";
 const primary = "inline-flex min-h-12 items-center justify-center gap-3 rounded-[5px] bg-acid px-5 text-sm font-bold text-[#181d0c] hover:bg-[#e3ff91]";
 const secondary = "inline-flex min-h-12 items-center justify-center gap-3 rounded-[5px] border border-line px-5 text-sm font-semibold text-ink hover:bg-panel";
-export default function HomePage() {
+
+const HomePage = () => {
   return <>
     <section className={`${frame} grid items-center gap-9 pt-10 pb-12 md:grid-cols-[1.05fr_1fr] md:gap-8 lg:gap-12 lg:pt-15 lg:pb-13.5`}>
       <div><Availability/><h1 className="mt-6 font-display text-[clamp(3.2rem,8.25vw,8rem)] leading-[0.9] font-bold tracking-[-0.085em]">Full Stack<br/>Developer<span className="text-signal">.</span></h1>
@@ -33,3 +37,5 @@ export default function HomePage() {
     </section>
   </>;
 }
+
+export default React.memo(HomePage);
