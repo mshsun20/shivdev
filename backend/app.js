@@ -55,13 +55,13 @@ if (['quality', 'production'].includes(env.nodeEnv)) {
     // ==========================
     // 1. User UI
     // ==========================
-    const frontendDistPath = path.join(__dirname, "..", "frontend", "dist");
-    // Serve User frontend static assets
-    app.use(express.static(frontendDistPath));
-    // User frontend SPA fallback
-    app.get(/^\/(?!api|admin)(.*)$/, (_, res) => {
-        res.sendFile(path.join(frontendDistPath, "index.html"));
-    });
+    // const frontendDistPath = path.join(__dirname, "..", "frontend", "dist");
+    // // Serve User frontend static assets
+    // app.use(express.static(frontendDistPath));
+    // // User frontend SPA fallback
+    // app.get(/^\/(?!api|admin)(.*)$/, (_, res) => {
+    //     res.sendFile(path.join(frontendDistPath, "index.html"));
+    // });
 }
 
 // ping
