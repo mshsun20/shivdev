@@ -1,7 +1,1 @@
-const Navbar = () => {
-    return (
-        <>first</>
-    )
-}
-
-export default Navbar
+export { default } from './Topbar';

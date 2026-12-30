@@ -1,7 +1,2 @@
-const Profile = () => {
-    return (
-        <>first</>
-    )
-}
-
-export default Profile
+import { useState } from 'react'; import PageHeader from '../shared/PageHeader'; import { Save, UserRound } from 'lucide-react';
+export default function Profile() { const [data, setData] = useState({ name: 'Shivdev', title: 'Full-stack developer & creative technologist', email: 'hello@example.com', location: 'India', bio: 'I build thoughtful digital experiences.' }); const update = e => setData({ ...data, [e.target.name]: e.target.value }); return <><PageHeader title="Profile" description="Shape the story visitors see when they discover your work." action={<button className="btn btn-primary" onClick={() => alert('Connect profile save endpoint to persist changes.')}><Save size={16} /> Save changes</button>} /><div className="form-layout"><section className="panel form-panel"><div className="panel-heading"><div><span className="eyebrow">PUBLIC IDENTITY</span><h2>Personal details</h2></div><UserRound size={19} /></div><div className="form-grid">{[['name', 'Full name'], ['title', 'Professional title'], ['email', 'Contact email'], ['location', 'Location']].map(([name, label]) => <label key={name}>{label}<input name={name} value={data[name]} onChange={update} /></label>)}<label className="field-wide">Biography<textarea rows="5" name="bio" value={data.bio} onChange={update} /></label></div></section><aside className="profile-preview"><div className="preview-avatar">S.</div><h3>{data.name || 'Your name'}</h3><p>{data.title}</p><span>{data.location}</span></aside></div></> }

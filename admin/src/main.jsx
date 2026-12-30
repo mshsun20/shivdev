@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import { Provider } from 'react-redux';
 import store, { persistor } from './redux/store';
 import { PersistGate } from 'redux-persist/integration/react';
+import { ThemeProvider } from "./contexts/ThemeContext.jsx";
 import { setupInterceptors } from './configs/axiosInstance.js';
 
 setupInterceptors(store);
@@ -12,15 +13,15 @@ setupInterceptors(store);
 const appenv = import.meta.env.VITE_APP_ENV || "development"
 switch (appenv) {
   case "production":
-    document.title = "Shyam Sahayak (Admin Portal)";
+    document.title = "Shivdev (Admin Portal)";
     break;
 
   case "quality":
-    document.title = "Shyam Sahayak (Admin Portal)-QAS";
+    document.title = "Shivdev (Admin Portal)-QAS";
     break;
 
   case "development":
-    document.title = "Shyam Sahayak (Admin Portal)-DEV";
+    document.title = "Shivdev (Admin Portal)-DEV";
     break;
 }
 
@@ -28,7 +29,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <App />
+        <ThemeProvider>
+          <App />
+        </ThemeProvider>
       </PersistGate>
     </Provider>
   </StrictMode>,
