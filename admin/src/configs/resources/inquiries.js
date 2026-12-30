@@ -5,7 +5,7 @@ export const inquiriesConfig = {
   "singular": "Inquiry",
   "storageKey": "shivdev-admin-inquiries",
   "basePath": "/inquiries",
-  "seed": "inquiries",
+  "seed": inquiries,
   "columns": [
     "id",
     "name",

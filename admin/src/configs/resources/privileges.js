@@ -5,7 +5,7 @@ export const privilegesConfig = {
   "singular": "Privilege",
   "storageKey": "shivdev-admin-privilege-master",
   "basePath": "/privilege-master",
-  "seed": "privileges",
+  "seed": privileges,
   "columns": [
     "id",
     "name",

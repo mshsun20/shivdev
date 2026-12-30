@@ -5,7 +5,7 @@ export const permissionsConfig = {
   "singular": "Permission",
   "storageKey": "shivdev-admin-permission-master",
   "basePath": "/permission-master",
-  "seed": "permissions",
+  "seed": permissions,
   "columns": [
     "id",
     "name",

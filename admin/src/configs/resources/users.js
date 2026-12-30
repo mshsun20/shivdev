@@ -5,7 +5,7 @@ export const usersConfig = {
   "singular": "User",
   "storageKey": "shivdev-admin-users",
   "basePath": "/users",
-  "seed": "users",
+  "seed": users,
   "columns": [
     "id",
     "name",

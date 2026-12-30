@@ -5,7 +5,7 @@ export const rolesConfig = {
   "singular": "Role",
   "storageKey": "shivdev-admin-role-master",
   "basePath": "/role-master",
-  "seed": "roles",
+  "seed": roles,
   "columns": [
     "id",
     "name",

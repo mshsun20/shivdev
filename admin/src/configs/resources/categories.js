@@ -5,7 +5,7 @@ export const categoriesConfig = {
   "singular": "Category",
   "storageKey": "shivdev-admin-kb-category-master",
   "basePath": "/kb-category-master",
-  "seed": "categories",
+  "seed": categories,
   "columns": [
     "id",
     "name",

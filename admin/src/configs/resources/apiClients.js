@@ -5,7 +5,7 @@ export const apiClientsConfig = {
   "singular": "API client",
   "storageKey": "shivdev-admin-api-client-master",
   "basePath": "/api-client-master",
-  "seed": "apiClients",
+  "seed": apiClients,
   "columns": [
     "id",
     "name",

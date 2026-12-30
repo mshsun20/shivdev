@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Download, Eye, Pencil, Plus, Search, Trash2 } from 'lucide-react';
-import useMockResource from '../../../hooks/useMockResource';
-import { articlesConfig } from '../../../configs/resources/articles';
+import useMockResource from '../../hooks/useMockResource';
+import { articlesConfig } from '../../configs/resources/articles';
 
 const KnowledgeBaseView = () => {
   const navigate = useNavigate();

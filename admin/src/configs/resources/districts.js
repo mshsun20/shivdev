@@ -5,7 +5,7 @@ export const districtsConfig = {
   "singular": "District",
   "storageKey": "shivdev-admin-district-master",
   "basePath": "/district-master",
-  "seed": "districts",
+  "seed": districts,
   "columns": [
     "id",
     "district",

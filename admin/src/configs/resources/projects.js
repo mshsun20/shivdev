@@ -5,7 +5,7 @@ export const projectsConfig = {
   "singular": "Project",
   "storageKey": "shivdev-admin-projects",
   "basePath": "/projects",
-  "seed": "projects",
+  "seed": projects,
   "columns": [
     "id",
     "name",

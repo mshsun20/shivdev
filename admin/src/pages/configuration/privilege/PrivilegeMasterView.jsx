@@ -10,8 +10,8 @@ const PrivilegeMasterView = () => {
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('All statuses');
   const columns = privilegesConfig.columns;
-  const statuses = [...new Set(items?.map((item) => item.status).filter(Boolean))];
-  const filteredItems = useMemo(() => items?.filter((item) => {
+  const statuses = [...new Set(items.map((item) => item.status).filter(Boolean))];
+  const filteredItems = useMemo(() => items.filter((item) => {
     const matches = columns.some((column) => String(item[column] ?? '').toLowerCase().includes(search.toLowerCase()));
     return matches && (status === 'All statuses' || item.status === status);
   }), [items, columns, search, status]);

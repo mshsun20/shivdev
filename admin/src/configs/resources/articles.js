@@ -5,7 +5,7 @@ export const articlesConfig = {
   "singular": "Article",
   "storageKey": "shivdev-admin-content-knowledge-base",
   "basePath": "/content/knowledge-base",
-  "seed": "articles",
+  "seed": articles,
   "columns": [
     "id",
     "title",

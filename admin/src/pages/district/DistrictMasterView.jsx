@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Download, Eye, Pencil, Plus, Search, Trash2 } from 'lucide-react';
-import useMockResource from '../../../hooks/useMockResource';
-import { districtsConfig } from '../../../configs/resources/districts';
+import useMockResource from '../../hooks/useMockResource';
+import { districtsConfig } from '../../configs/resources/districts';
 
 const DistrictMasterView = () => {
   const navigate = useNavigate();

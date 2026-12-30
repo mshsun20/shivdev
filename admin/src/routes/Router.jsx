@@ -4,6 +4,8 @@ import Layout from '../components/Layout';
 import Loader from '../components/Loader';
 import ProtectedRoute from './ProtectedRoute';
 import PublicRoute from './PublicsRoute';
+import PageAnimation from '../components/PageAnimation';
+
 const Login = React.lazy(() => import('../pages/auth/Login'));
 const Dashboard = React.lazy(() => import('../pages/dashboard/Dashboard'));
 const ContentManagement = React.lazy(() => import('../pages/content/ContentManagement'));
@@ -41,7 +43,8 @@ const ApiClientMasterDetailedView = React.lazy(() => import('../pages/configurat
 const ApiClientMasterAddEdit = React.lazy(() => import('../pages/configuration/api-client/ApiClientMasterAddEdit'));
 
 const previewMode = import.meta.env.DEV && import.meta.env.VITE_ADMIN_PREVIEW_MODE === 'true';
-const protect = (Component) => <ProtectedRoute><Component /></ProtectedRoute>;
+const protect = (Component) => <ProtectedRoute><PageAnimation><Component /></PageAnimation></ProtectedRoute>;
+// const protect = (Component) => <ProtectedRoute><Component /></ProtectedRoute>;
 
 const router = createBrowserRouter([
   { path: '/login', element: previewMode ? <Navigate to="/dashboard" replace /> : <PublicRoute><Login /></PublicRoute> },
