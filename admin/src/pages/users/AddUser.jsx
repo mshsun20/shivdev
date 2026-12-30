@@ -1,2 +1,8 @@
+import React from 'react';
 import Placeholder from '../shared/Placeholder';
-export default function Page() { return <Placeholder title="User details" /> }
+
+const Page = () => {
+    return <Placeholder title="User details" />
+}
+
+export default React.memo(Page);
