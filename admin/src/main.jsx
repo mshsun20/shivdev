@@ -1,29 +1,23 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.jsx";
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
-import store, { persistor } from './redux/store';
 import { PersistGate } from 'redux-persist/integration/react';
-import { ThemeProvider } from "./contexts/ThemeContext.jsx";
+import App from './App.jsx';
 import { setupInterceptors } from './configs/axiosInstance.js';
+import { ThemeProvider } from './contexts/ThemeContext.jsx';
+import './index.css';
+import store, { persistor } from './redux/store';
 
 setupInterceptors(store);
 
-const appenv = import.meta.env.VITE_APP_ENV || "development"
-switch (appenv) {
-  case "production":
-    document.title = "Shivdev (Admin Portal)";
-    break;
+const appEnvironment = import.meta.env.VITE_APP_ENV || 'development';
+const pageTitles = {
+  production: 'Shivdev (Admin Portal)',
+  quality: 'Shivdev (Admin Portal) - QAS',
+  development: 'Shivdev (Admin Portal) - DEV',
+};
 
-  case "quality":
-    document.title = "Shivdev (Admin Portal)-QAS";
-    break;
-
-  case "development":
-    document.title = "Shivdev (Admin Portal)-DEV";
-    break;
-}
+document.title = pageTitles[appEnvironment] || pageTitles.development;
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -35,4 +29,4 @@ createRoot(document.getElementById('root')).render(
       </PersistGate>
     </Provider>
   </StrictMode>,
-)
+);

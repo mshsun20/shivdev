@@ -1,91 +1,32 @@
-// import React from 'react'
-// import "./App.css";
-// import Router from "./routes/Router";
-// import { useDispatch, useSelector } from "react-redux";
-// import { checkAuth } from './redux/slices/authSlice';
-// import Loader from './components/Loader';
-// import Snackbar from "./components/Snackbar";
-// import CustomFavIcon from "./assets/favicon.avif";
+import React from 'react';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import './App.css';
+import Router from './routes/Router';
+import { checkAuth } from './redux/slices/authSlice';
+import Loader from './components/Loader';
+import Snackbar from './components/Snackbar';
+import CustomFavIcon from './assets/favicon.avif';
 
-// const App = () => {
-//     const dispatch = useDispatch();
-//     const { loading, isAuthenticated } = useSelector((state) => state.auth);
+const previewMode = import.meta.env.DEV && import.meta.env.VITE_ADMIN_PREVIEW_MODE === 'true';
 
-//     React.useEffect(() => {
-//         let link = document.querySelector("link[rel~='icon']")
-//         if (!link) {
-//             link = document.createElement('link');
-//             link.rel = 'icon';
-//             document.head.appendChild(link)
-//         }
-//         link.href = CustomFavIcon;
+const App = () => {
+  const dispatch = useDispatch();
+  const { loading, isAuthenticated } = useSelector((state) => state.auth);
 
-//         if (!isAuthenticated) {
-//             dispatch(checkAuth());
-//         }
-//     }, [dispatch, isAuthenticated]);
-
-//     if (loading) return <Loader />
-
-//     return (
-//         <>
-//             <Router />
-//             <Snackbar />
-//         </>
-//     )
-// }
-
-// export default App
-
-
-
-
-import React from "react";
-import "./App.css";
-import Router from "./routes/Router";
-import { useDispatch, useSelector } from "react-redux";
-import { checkAuth } from "./redux/slices/authSlice";
-import Loader from "./components/Loader";
-import Snackbar from "./components/Snackbar";
-import CustomFavIcon from "./assets/favicon.avif";
-
-const PREVIEW_MODE =
-    import.meta.env.DEV &&
-    import.meta.env.VITE_ADMIN_PREVIEW_MODE === "true";
-
-export default function App() {
-    const dispatch = useDispatch();
-
-    const { loading, isAuthenticated } = useSelector(
-        (state) => state.auth
-    );
-
-    React.useEffect(() => {
-        // Skip backend authentication in development preview mode.
-        let link = document.querySelector("link[rel~='icon']")
-        if (!link) {
-            link = document.createElement('link');
-            link.rel = 'icon';
-            document.head.appendChild(link)
-        }
-        link.href = CustomFavIcon;
-
-        if (PREVIEW_MODE) return;
-
-        if (!isAuthenticated) {
-            dispatch(checkAuth());
-        }
-    }, [dispatch, isAuthenticated]);
-
-    // Do not wait for backend authentication in preview mode.
-    if (!PREVIEW_MODE && loading) {
-        return <Loader fullScreen />;
+  useEffect(() => {
+    let link = document.querySelector("link[rel~='icon']");
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
     }
+    link.href = CustomFavIcon;
+    if (!previewMode && !isAuthenticated) dispatch(checkAuth());
+  }, [dispatch, isAuthenticated]);
 
-    return (
-        <>
-            <Router />
-            <Snackbar />
-        </>
-    );
+  if (!previewMode && loading) return <Loader fullScreen />;
+  return <><Router /><Snackbar /></>;
 }
+
+export default React.memo(App);
