@@ -9,6 +9,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import accountRouter from './routes/account.route.js';
+import roleRouter from './routes/masters/role.route.js';
 
 
 
@@ -17,6 +18,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const allowedOrigins = [env.appUrl, env.adminUrl].filter(Boolean); // Filter out any undefined or empty values
+console.log(allowedOrigins);
 
 
 const app = express();
@@ -40,6 +42,8 @@ app.use("/api/uploads", express.static(path.join(__dirname, "uploads")));
 
 // All routes
 app.use("/api/accounts", accountRouter);
+app.use("/api/roles", roleRouter);
+
 
 // UI Static Serving
 if (['quality', 'production'].includes(env.nodeEnv)) {    
@@ -67,8 +71,8 @@ if (['quality', 'production'].includes(env.nodeEnv)) {
 }
 
 // ping
-app.get("/api", (req, res) => {
-    res.status(200).json({ message: "Welcome to the Shyam Sahayak API!" });
+app.get("/api/ping", (req, res) => {
+    res.status(200).json({ message: "Welcome to the Shiv Portfolio API..." });
 });
 
 export default app;

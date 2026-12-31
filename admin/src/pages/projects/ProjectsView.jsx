@@ -11,7 +11,6 @@ const ProjectsView = () => {
   const [status, setStatus] = useState('All statuses');
   const columns = projectsConfig.columns;
 
-  console.log("All resources: ", items);
   const statuses = [...new Set(items.map((item) => item.status).filter(Boolean))];
   const filteredItems = useMemo(() => items.filter((item) => {
     const matches = columns.some((column) => String(item[column] ?? '').toLowerCase().includes(search.toLowerCase()));

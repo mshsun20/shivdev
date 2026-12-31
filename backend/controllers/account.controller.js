@@ -85,7 +85,7 @@ const remove = async (req, res) => {
     }
 }
 
-const AccountController = {
+const accountController = {
     create,
     read,
     readById,
@@ -94,4 +94,4 @@ const AccountController = {
     remove
 };
 
-export default AccountController;
+export default accountController;

@@ -1,13 +1,13 @@
 import express from 'express';
 const accountRouter = express.Router();
-import AccountController from '../controllers/account.controller.js';
+import accountController from '../controllers/account.controller.js';
 
 
-accountRouter.post('/', AccountController.create);
-accountRouter.get('/', AccountController.read);
-accountRouter.get('/:id', AccountController.readById);
-accountRouter.get('/unique/:field', AccountController.readByUniqueField);
-accountRouter.patch('/:id', AccountController.update);
-accountRouter.delete('/:id', AccountController.remove);
+accountRouter.post('/', accountController.create);
+accountRouter.get('/', accountController.read);
+accountRouter.get('/:id', accountController.readById);
+accountRouter.get('/unique/:field', accountController.readByUniqueField);
+accountRouter.patch('/:id', accountController.update);
+accountRouter.delete('/:id', accountController.remove);
 
 export default accountRouter;

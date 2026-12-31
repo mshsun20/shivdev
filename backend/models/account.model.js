@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 const { Schema, model } = mongoose;
 
 const accountSchema = new Schema({
-    username: { type: String, required: true, unique: true, trim: true },
+    username: { type: String, required: true, trim: true },
     password: { type: String, required: true, trim: true },
     passwordBackup: { type: String, required: true, trim: true },
     email: { type: String, trim: true },
@@ -12,7 +12,7 @@ const accountSchema = new Schema({
     joined: { type: Date, default: Date.now }
 }, { timestamps: true });
 
-accountSchema.index({ username: 1, email: 1 }, { unique: true });
+accountSchema.index({ username: 1 }, { unique: true });
 accountSchema.index({ role: 1 });
 accountSchema.index({ status: 1 });
 accountSchema.index({ joined: 1 });
