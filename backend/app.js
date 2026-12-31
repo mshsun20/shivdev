@@ -8,6 +8,8 @@ import env from './configs/env.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import accountRouter from './routes/account.route.js';
+
 
 
 
@@ -37,7 +39,7 @@ app.use(cors({
 app.use("/api/uploads", express.static(path.join(__dirname, "uploads")));
 
 // All routes
-
+app.use("/api/accounts", accountRouter);
 
 // UI Static Serving
 if (['quality', 'production'].includes(env.nodeEnv)) {    
